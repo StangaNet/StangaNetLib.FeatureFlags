@@ -100,6 +100,8 @@ internal sealed class FeatureFlagService : IFeatureFlagService
     {
         var input = $"{userId}:{flagName}";
         var bytes = Encoding.UTF8.GetBytes(input);
+        // Not a security use: MD5 only spreads users evenly across rollout buckets. Do not replace it —
+        // a different hash would reassign users to different buckets and flip features on/off for them.
         var hash = MD5.HashData(bytes);
         var value = BitConverter.ToUInt32(hash, 0);
         return (int)(value % 100);
